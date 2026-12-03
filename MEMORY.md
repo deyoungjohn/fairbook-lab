@@ -115,3 +115,15 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Opened and merged PR #4 into `deyoungjohn/fairbook` `main` (`ba6834d`), fast-forwarded local `fairbook/`, and merged Phase 4 lab docs bundle (`9d21d39`).
   - Authored `prompts/agent-1-phase-5.md` for Cloud Agent 1 (`DEC-009`).
 - **Next:** Dispatch Cloud Agent 1 on `feat/phase-5-merkle-memo-verify` off `ba6834d`.
+
+### 2026-12-03 — Phase 5: Salted Merkle Tree, Mainnet Solana Memo & Verifier (Agent 1)
+- **PR / Commit:** `fairbook@55684c8` (branch `feat/phase-5-merkle-memo-verify`, branched off `ba6834d`)
+- **Summary:**
+  - Implemented pure Web Crypto salted Merkle tree engine (`src/lib/merkle.ts`) with `canonicalStringify`, `generateSaltHex` / `generateSaltHexAsync`, `sha256Hex` (with Node 18 `webcrypto` fallback), `buildSaltedMerkleTree`, `verifySaltedMerkleProof`, and `buildAuditProofPackage`.
+  - Implemented read-only Solana Memo v2 builder & parser (`src/lib/memo.ts`) targeting `MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr` with `<260`-byte `FairbookMemoCert` validation, zero fund-custody/approval instructions, and `extractFairbookMemoFromTransaction` (supporting both `spl-memo` parsed instructions and `logMessages` fallback).
+  - Implemented React 19-safe `WalletProvider` & `WalletHeaderButton` (`src/components/WalletProvider.tsx`) supporting Phantom, Solflare, and Backpack without React 18 peer-dep conflicts (`DEC-009`), plus `AttestMemoButton` (`src/components/AttestMemoButton.tsx`) wired into `TreasuryWorkstation.tsx`.
+  - Added deterministic `buildDemoAuditProofAndCert` (`src/lib/demo-proof.ts`), `GET /api/verify/[txSig]` (`src/app/api/verify/[txSig]/route.ts`), and `/verify/[txSig]` (`src/app/verify/[txSig]/page.tsx` + `src/components/AuditVerifier.tsx`) with drag-and-drop proof verification, browser Web Crypto recomputation, and **"Simulate 1-Byte Tamper (+$0.01)"** toggle.
+  - Updated `src/lib/export.ts` (`generateSaltedAuditProofJson`), `TreasuryWorkstation.tsx`, and `src/app/layout.tsx` (`<WalletProvider>` + `/verify/demo` nav link).
+  - Added 9 tests in `tests/merkle.test.ts` covering canonical serialization, deterministic vs. random nonces, 1-byte tamper rejection, empty/odd/even trees, `<260`-byte memo certs, `spl-memo` instruction & log parsing, and `/api/verify/demo`.
+- **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (44/44 passed across all 5 test files), `npm run lint` (0 warnings/errors), `npm run build` (clean production build). Secret scan CLEAN.
+- **Next:** Phase 6 (`feat/phase-6-leaderboard`) can implement `GET /api/leaderboard`, pre-cached `leaderboard_snapshots` + CoinGecko Public Treasuries benchmark, `LeaderboardTable`, and the `/` landing page.

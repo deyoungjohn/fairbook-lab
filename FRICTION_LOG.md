@@ -60,3 +60,10 @@ Log every bug, wrong assumption, API quirk, build error, or unexpected constrain
 - **Symptom / Wrong Assumption:** `src/lib/lp-reconciler.ts` imports `coingecko.ts` and `helius.ts` (which depend on `better-sqlite3` in `db.ts`), so importing `calculateLpCostBasis` directly into `'use client'` components like `LpCostBasisTable.tsx` would pull server-only `better-sqlite3` into the Next.js client bundle.
 - **Root Cause:** Pure cost-basis math (`calculateLpCostBasis`) was co-located with server-only API fetchers (`reconcileLpPosition`).
 - **Fix / Guardrail:** Extracted `calculateLpCostBasis` into pure, browser-safe `src/lib/lp-cost-basis.ts` and re-exported it from `src/lib/lp-reconciler.ts` for backwards compatibility. Phase 5–6 client components should similarly import only pure modules (`valuation.ts`, `market-hours.ts`, `lp-cost-basis.ts`, `export.ts`, `merkle.ts`).
+
+### FL-007 — `globalThis.crypto` Undefined in Node 18 Vitest / SSR Runtime
+- **Date / Agent:** 2026-12-03 / Agent 1
+- **Category:** Env
+- **Symptom / Wrong Assumption:** Calling `globalThis.crypto.subtle.digest` and `globalThis.crypto.getRandomValues` in `src/lib/merkle.ts` threw `TypeError: Cannot read properties of undefined` under Vitest on Node v18.20.4.
+- **Root Cause:** `globalThis.crypto` became a global by default in Node 19+; on Node 18, Web Crypto lives at `require('node:crypto').webcrypto` unless `--experimental-global-webcrypto` is passed.
+- **Fix / Guardrail:** Added `getWebCrypto()` in `src/lib/merkle.ts` that uses `globalThis.crypto` in browsers / Node 19+ and falls back to `await import(/* webpackIgnore: true */ 'node:crypto')` -> `webcrypto` on Node 18, keeping `merkle.ts` 100% browser-safe for Next.js client components and passing on Node 18.
