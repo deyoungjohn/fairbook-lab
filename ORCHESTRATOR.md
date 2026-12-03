@@ -15,15 +15,16 @@
 
 ## Current Build State
 
-- **Active Phase:** Phase 6 — Public Solana DAO Spot-vs.-LARV Leaderboard & Corporate Benchmark
-- **Assigned Agent:** Cloud Agent 1 (`prompts/agent-1-phase-6.md` — sole active cloud agent until further notice)
-- **`fairbook` `main` HEAD:** `fd9f5fe` (`Merge pull request #5 from deyoungjohn/feat/phase-5-merkle-memo-verify`)
+- **Active Phase:** Phase 7 — QA, README Polish, Secret Guard & Submission Readiness
+- **Assigned Agent:** Cloud Agent 1 (`prompts/agent-1-phase-7.md` — sole active cloud agent until further notice)
+- **`fairbook` `main` HEAD:** `0cd543d` (`Merge pull request #6 from deyoungjohn/feat/phase-6-leaderboard`)
 - **Merged PRs:**
   - PR #1 (`https://github.com/deyoungjohn/fairbook/pull/1`) — Phase 1 Foundation (`c09d0e5`, 10/10 tests)
   - PR #2 (`https://github.com/deyoungjohn/fairbook/pull/2`) — Phase 2 Valuation Engine & Market Hours (`b13286e`, 23/23 tests)
   - PR #3 (`https://github.com/deyoungjohn/fairbook/pull/3`) — Phase 3 DEX-Gated LP Cost-Basis Reconciler (`dadcc45`, 31/31 tests)
   - PR #4 (`https://github.com/deyoungjohn/fairbook/pull/4`) — Phase 4 Treasury Workstation UI & Audit Pack Export (`ba6834d`, 35/35 tests)
   - PR #5 (`https://github.com/deyoungjohn/fairbook/pull/5`) — Phase 5 Salted Merkle Tree, Mainnet Memo & Verifier (`fd9f5fe`, 44/44 tests)
+  - PR #6 (`https://github.com/deyoungjohn/fairbook/pull/6`) — Phase 6 Public DAO Leaderboard & Corporate Benchmark (`0cd543d`, 48/48 tests)
 
 ---
 
@@ -88,3 +89,9 @@
 - **Status:** ACTIVE
 - **Decision:** Assign Phase 6 (`src/lib/leaderboard.ts`, `GET /api/leaderboard`, `scripts/refresh-leaderboard.ts`, `src/components/LeaderboardTable.tsx`, `/` landing page, and `tests/leaderboard.test.ts`) to Cloud Agent 1 via `prompts/agent-1-phase-6.md`, branched off `fd9f5fe`. Render `/` server-side from SQLite `leaderboard_snapshots` with a deterministic 12-DAO seeded fallback so initial load is <500ms even without live API keys.
 - **Rationale:** Directly serves the Analytics, Data & Media judging criteria (original, accurate, shareable insight on first paint) while staying within CoinGecko Analyst credit discipline.
+
+### DEC-011 — Phase 7 QA, README Polish & Secret-Guard Delegation to Agent 1
+- **Date:** 2026-12-03
+- **Status:** ACTIVE
+- **Decision:** Assign Phase 7 (`README.md` judge-ready documentation with CoinGecko endpoint map, DEX coverage note, verification guide, P2 roadmap, `scripts/secret-scan.mjs` + `npm run check:secrets`, and end-to-end QA smoke tests) to Cloud Agent 1 via `prompts/agent-1-phase-7.md` on `chore/phase-7-qa-submission` off `0cd543d`.
+- **Rationale:** Completes every submission-checklist item in the blueprint (`§6` Day 13 & `§7`) cleanly in PR #7 before the Orchestrator runs final fresh-clone/deployment checks and demo recording.
