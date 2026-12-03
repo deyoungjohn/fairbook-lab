@@ -5,8 +5,8 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
 ---
 
 ## Current Project State
-- **Active Phase:** Phase 4 (Treasury Workstation UI & Audit Pack Export) — Ready for Cloud Agent 1
-- **Code Repo:** `https://github.com/deyoungjohn/fairbook` (default branch: `main`, HEAD: `dadcc45`)
+- **Active Phase:** Phase 5 (Salted Merkle Tree, Mainnet Solana Memo & Verifier) — Ready for Cloud Agent 1
+- **Code Repo:** `https://github.com/deyoungjohn/fairbook` (default branch: `main`, HEAD: `ba6834d`)
 - **Lab Repo:** `https://github.com/deyoungjohn/fairbook-lab` (default branch: `main`)
 - **Build Window:** Dec 2 – Dec 15, 2026
 - **Orchestration Playbook:** [`Order.md`](./Order.md)
@@ -107,3 +107,11 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Added 4 tests in `tests/export.test.ts` covering CSV RFC-4180 escaping, JSON Proof structure, HTML XSS escaping, and `TSLAx`/`SPYx` weekend close Level 1 -> Level 2 downgrade.
 - **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (35/35 passed across all 4 test files), `npm run lint` (0 warnings/errors), `npm run build` (clean production build). Secret scan CLEAN.
 - **Next:** Phase 5 (`feat/phase-5-merkle-memo-verify`) can wire `src/lib/merkle.ts`, `src/lib/memo.ts`, `AttestMemoButton` (replacing the disabled Phase 5 placeholder in `TreasuryWorkstation.tsx`), `GET /api/verify/[txSig]`, and `/verify/[txSig]`.
+
+### 2026-12-03 — Phase 4 Merge Confirmed & Phase 5 Dispatched (Orchestrator)
+- **PR / Commit:** `https://github.com/deyoungjohn/fairbook/pull/4` merged to `main` (`ba6834d`)
+- **Summary:**
+  - Verified Phase 4 bundle in dedicated worktree `.worktrees/agent-1-phase-4` (with hardlinked `node_modules`): `npx tsc --noEmit` (0 errors), `npm test` (35/35 passed), `npm run lint` (0 warnings/errors), `npm run build` (Next.js 15.5.29 production build passed; `/treasury/[address]` 15.1 kB), secret scan CLEAN.
+  - Opened and merged PR #4 into `deyoungjohn/fairbook` `main` (`ba6834d`), fast-forwarded local `fairbook/`, and merged Phase 4 lab docs bundle (`9d21d39`).
+  - Authored `prompts/agent-1-phase-5.md` for Cloud Agent 1 (`DEC-009`).
+- **Next:** Dispatch Cloud Agent 1 on `feat/phase-5-merkle-memo-verify` off `ba6834d`.

@@ -15,13 +15,14 @@
 
 ## Current Build State
 
-- **Active Phase:** Phase 4 — Treasury Workstation UI & Audit Pack Export
-- **Assigned Agent:** Cloud Agent 1 (`prompts/agent-1-phase-4.md` — sole active cloud agent until further notice)
-- **`fairbook` `main` HEAD:** `dadcc45` (`Merge pull request #3 from deyoungjohn/feat/phase-3-lp-reconciler`)
+- **Active Phase:** Phase 5 — Salted Merkle Tree, Mainnet Solana Memo & Verifier
+- **Assigned Agent:** Cloud Agent 1 (`prompts/agent-1-phase-5.md` — sole active cloud agent until further notice)
+- **`fairbook` `main` HEAD:** `ba6834d` (`Merge pull request #4 from deyoungjohn/feat/phase-4-workstation-ui`)
 - **Merged PRs:**
   - PR #1 (`https://github.com/deyoungjohn/fairbook/pull/1`) — Phase 1 Foundation (`c09d0e5`, 10/10 tests)
   - PR #2 (`https://github.com/deyoungjohn/fairbook/pull/2`) — Phase 2 Valuation Engine & Market Hours (`b13286e`, 23/23 tests)
   - PR #3 (`https://github.com/deyoungjohn/fairbook/pull/3`) — Phase 3 DEX-Gated LP Cost-Basis Reconciler (`dadcc45`, 31/31 tests)
+  - PR #4 (`https://github.com/deyoungjohn/fairbook/pull/4`) — Phase 4 Treasury Workstation UI & Audit Pack Export (`ba6834d`, 35/35 tests)
 
 ---
 
@@ -74,3 +75,9 @@
 - **Status:** ACTIVE
 - **Decision:** Assign Phase 4 (`src/lib/export.ts`, `LarvWaterfallChart`, `HoldingsAsc820Table`, `LpCostBasisTable`, `/treasury/[address]` workstation, and `tests/export.test.ts`) to Cloud Agent 1 via `prompts/agent-1-phase-4.md`, branched off `dadcc45`. Use pure responsive SVG/Tailwind for the waterfall chart (zero heavy charting dependency bloat) and include a Demo Treasury Snapshot fallback when server API keys are not set.
 - **Rationale:** Keeps bundle size small, avoids Node 18/React 19 peer dependency conflicts, delivers <50ms client-side recomputation using `src/lib/valuation.ts`, and makes the workstation immediately demoable offline or with live keys.
+
+### DEC-009 — Phase 5 Merkle, Mainnet Memo & Verifier Delegation (React 19 Wallet Adapter Hygiene)
+- **Date:** 2026-12-03
+- **Status:** ACTIVE
+- **Decision:** Assign Phase 5 (`src/lib/merkle.ts`, `src/lib/memo.ts`, `WalletProvider.tsx`, `AttestMemoButton.tsx`, `GET /api/verify/[txSig]`, `/verify/[txSig]`, and `tests/merkle.test.ts`) to Cloud Agent 1 via `prompts/agent-1-phase-5.md`, branched off `ba6834d`. Build `WalletProvider.tsx` using direct Phantom / Solflare / Backpack browser providers + `@solana/web3.js` (and Memo Program `MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr` directly or via `@solana/spl-memo`) rather than pulling React 18 `@solana/wallet-adapter-react-ui` packages that conflict with React 19.
+- **Rationale:** Guarantees zero React 19 peer-dependency errors, zero extra bundle bloat, preserves hardlinked `node_modules` speed, and supports real Phantom/Solflare/Backpack mainnet `spl-memo` signing plus offline demo verification.
