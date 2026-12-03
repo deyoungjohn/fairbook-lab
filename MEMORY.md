@@ -57,3 +57,14 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Opened and merged PR #1 into `deyoungjohn/fairbook` `main` (`c09d0e5`), fast-forwarded local `fairbook/`, and merged Agent 1's lab docs bundle (`1ea7e83`).
   - Authored `prompts/agent-2-phase-2.md` for Cloud Agent 2.
 - **Next:** Dispatch Cloud Agent 2 on `feat/phase-2-valuation-engine` off `c09d0e5`.
+
+### 2026-12-03 — Phase 2: ASC 820 Valuation Engine & Market Hours (Agent 2)
+- **PR / Commit:** `fairbook@23705cb` (branch `feat/phase-2-valuation-engine`, branched off `c09d0e5`)
+- **Summary:**
+  - Implemented `src/lib/market-hours.ts` with `NYSE_HOLIDAYS_2026` (10 holidays), `getUsEquityMarketStatus`, and `isUsEquityMarketClosed` (normalized `America/New_York` 09:30–16:00 ET window).
+  - Implemented pure, client-safe `src/lib/valuation.ts` (`DEFAULT_VALUATION_POLICY`, canonical sorted-key SHA-256 `computePolicyHash` returning 16 lowercase hex chars, 6-step deterministic `classifyAndValueHolding`, and `valueTreasuryHoldings` with conserved `LarvWaterfallBreakdown` and ASC 820 L1/L2/L3 totals).
+  - Extended `src/lib/types.ts` (`ValuationPolicy.offHoursEquitySpreadHaircut`, `LarvWaterfallBreakdown`, `TreasuryValuationSummary`, `TreasuryApiResponse` extended backwards-compatibly).
+  - Wired `valueTreasuryHoldings` into `buildTreasuryReport` (`src/lib/treasury.ts`) and added `?at=<ISO>` (`400` on invalid) and `?locked=<mint1,mint2>` query support to `GET /api/treasury/[address]`.
+  - Added 13 unit/integration tests in `tests/valuation.test.ts` covering market hours, all 6 ASC 820 priority steps, `policyHash` determinism, waterfall conservation, and route handler `?at=`/`?locked=` behavior.
+- **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (23/23 passed across `tests/valuation.test.ts` and `tests/cache-and-proxy.test.ts`), `npm run lint` (0 warnings/errors), `npm run build` (clean production build). Secret scan CLEAN.
+- **Next:** Phase 3 (`feat/phase-3-lp-reconciler`) should implement `src/lib/lp-reconciler.ts` (strict `meteora-damm-v2`/`pumpswap` + `>= 2026-05-01T00:00:00Z` gate), complete `parseHeliusLpTransactions` in `src/lib/helius.ts`, add `GET /api/lp-basis`, and write `tests/lp-reconciler.test.ts`.
