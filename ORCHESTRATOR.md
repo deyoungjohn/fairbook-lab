@@ -15,10 +15,11 @@
 
 ## Current Build State
 
-- **Active Phase:** Phase 1 — Foundation, SQLite Cache & Data Proxies
-- **Assigned Agent:** Cloud Agent 1 (`prompts/agent-1-phase-1.md`)
-- **`fairbook` `main` HEAD:** `af20277` (`chore: initialize fairbook repo on main`)
-- **Merged PRs:** None yet (Phase 1 dispatched)
+- **Active Phase:** Phase 2 — ASC 820 Valuation Engine & Market Hours
+- **Assigned Agent:** Cloud Agent 2 (`prompts/agent-2-phase-2.md`)
+- **`fairbook` `main` HEAD:** `c09d0e5` (`Merge pull request #1 from deyoungjohn/feat/phase-1-foundation`)
+- **Merged PRs:**
+  - PR #1 (`https://github.com/deyoungjohn/fairbook/pull/1`) — Phase 1 Foundation (`c09d0e5`, 10/10 tests)
 
 ---
 
@@ -53,3 +54,9 @@
 - **Status:** ACTIVE
 - **Decision:** Adopt [`Order.md`](./Order.md) as the binding orchestration workflow for Fairbook: 4 Orchestrator Standing Rules, Cloud Agent Bundle Handoff Protocol (`.bundles/phase-<N>/`), dedicated git worktree review (`.worktrees/<agent>-phase-<N>`), standardized `DEC-XXX` / `FL-XXX` / `MEMORY.md` templates, and prompt naming `prompts/agent-<X>-phase-<N>.md`.
 - **Rationale:** Battle-tested multi-agent workflow (0 merge conflicts, 0 leaked secrets) that supports cloud agents seamlessly even when they cannot push directly to GitHub.
+
+### DEC-006 — Phase 2 Delegation to Cloud Agent 2
+- **Date:** 2026-12-03
+- **Status:** ACTIVE
+- **Decision:** Assign Phase 2 (`src/lib/market-hours.ts`, `src/lib/valuation.ts`, `?at=`/`?locked=` wiring in `GET /api/treasury/[address]`, and `tests/valuation.test.ts`) to Cloud Agent 2 via `prompts/agent-2-phase-2.md`, branched off `c09d0e5`.
+- **Rationale:** Builds directly on Phase 1's `EnrichedHolding` contract and `ValuationPolicy`/`ValuedHolding` types while producing deterministic waterfall and `policyHash` outputs needed by Phases 4, 5, and 6.

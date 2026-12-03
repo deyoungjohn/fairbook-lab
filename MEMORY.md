@@ -5,8 +5,8 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
 ---
 
 ## Current Project State
-- **Active Phase:** Phase 1 (Foundation, SQLite Cache & Data Proxies) — Ready for Cloud Agent 1
-- **Code Repo:** `https://github.com/deyoungjohn/fairbook` (default branch: `main`, HEAD: `af20277`)
+- **Active Phase:** Phase 2 (ASC 820 Valuation Engine & Market Hours) — Ready for Cloud Agent 2
+- **Code Repo:** `https://github.com/deyoungjohn/fairbook` (default branch: `main`, HEAD: `c09d0e5`)
 - **Lab Repo:** `https://github.com/deyoungjohn/fairbook-lab` (default branch: `main`)
 - **Build Window:** Dec 2 – Dec 15, 2026
 - **Orchestration Playbook:** [`Order.md`](./Order.md)
@@ -49,3 +49,11 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Implemented `src/lib/treasury.ts` (`buildTreasuryReport`) and `GET /api/treasury/[address]` (`src/app/api/treasury/[address]/route.ts`) with Solana `PublicKey` validation (`400`), missing-key handling (`503`), and dust-threshold (`> $100`) pool/anomalous-trade query discipline.
 - **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (10/10 passed in `tests/cache-and-proxy.test.ts`), `npm run lint` (0 warnings/errors), `npm run build` (clean production build). Secret scan confirmed zero leaked API keys.
 - **Next:** Phase 2 (`feat/phase-2-valuation-engine`) should implement `src/lib/market-hours.ts` and `src/lib/valuation.ts`, wire them into `buildTreasuryReport` / `GET /api/treasury/[address]` with `?at=` and `?locked=`, and add `tests/valuation.test.ts`.
+
+### 2026-12-03 — Phase 1 Merge Confirmed & Phase 2 Dispatched (Orchestrator)
+- **PR / Commit:** `https://github.com/deyoungjohn/fairbook/pull/1` merged to `main` (`c09d0e5`)
+- **Summary:**
+  - Verified Agent 1 bundle in dedicated worktree `.worktrees/agent-1-phase-1`: `npx tsc --noEmit` (0 errors), `npm test` (10/10 passed), `npm run lint` (0 warnings/errors), `npm run build` (Next.js 15.5.29 production build passed), secret scan CLEAN.
+  - Opened and merged PR #1 into `deyoungjohn/fairbook` `main` (`c09d0e5`), fast-forwarded local `fairbook/`, and merged Agent 1's lab docs bundle (`1ea7e83`).
+  - Authored `prompts/agent-2-phase-2.md` for Cloud Agent 2.
+- **Next:** Dispatch Cloud Agent 2 on `feat/phase-2-valuation-engine` off `c09d0e5`.
