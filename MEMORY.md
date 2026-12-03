@@ -135,3 +135,14 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Opened and merged PR #5 into `deyoungjohn/fairbook` `main` (`fd9f5fe`), fast-forwarded local `fairbook/`, and merged Phase 5 lab docs bundle (`345918c`).
   - Authored `prompts/agent-1-phase-6.md` for Cloud Agent 1 (`DEC-010`).
 - **Next:** Dispatch Cloud Agent 1 on `feat/phase-6-leaderboard` off `fd9f5fe`.
+
+### 2026-12-03 — Phase 6: Public Solana DAO Spot-vs.-LARV Leaderboard & Corporate Benchmark (Agent 1)
+- **PR / Commit:** `fairbook@766e61e` (branch `feat/phase-6-leaderboard`, branched off `fd9f5fe`)
+- **Summary:**
+  - Extended `src/lib/types.ts` with `LeaderboardDaoRow`, `LeaderboardAggregates`, `CorporateTreasuryBenchmark`, `LeaderboardApiResponse`, `LeaderboardDataSource`, and `CorporateBenchmarkSource`.
+  - Implemented `src/lib/leaderboard.ts` backed by SQLite `leaderboard_snapshots` (`upsertLeaderboardSnapshot`, `getLeaderboardSnapshots`) and `data/dao-watchlist.json`, with deterministic 12-DAO seeded fallback (`buildSeededLeaderboardSnapshots`), CoinGecko Public Treasuries corporate benchmark (`fetchPublicTreasuries('solana' | 'bitcoin')` with `getSeededCorporateBenchmarks` fallback), `computeLeaderboardAggregates`, `refreshLeaderboardSnapshots`, and `getLeaderboardData`.
+  - Added `GET /api/leaderboard` (`src/app/api/leaderboard/route.ts`, supporting `?refresh=1` when keys are configured) and CLI script `scripts/refresh-leaderboard.ts`.
+  - Built `src/components/LeaderboardTable.tsx` (hero wallet search with base58 validation, 3 sample DAO buttons, `/verify/demo` link, headline Spot-vs.-LARV insight banner + **"Copy Insight Card"** clipboard button, sortable Solana DAO table with Realizable Ratio & ASC 820 L1/L2/L3 bars, and Corporate Public Treasuries Benchmark tab) and server-rendered `src/app/page.tsx` (`force-dynamic`).
+  - Added 4 tests in `tests/leaderboard.test.ts` covering SQLite snapshot CRUD & conflict updates, 12-DAO seeded completeness & L1/L2/L3 sum, aggregate math, and `GET /api/leaderboard` HTTP `200` offline fallback.
+- **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (48/48 passed across all 6 test files), `npm run lint` (0 warnings/errors), `npm run build` (clean production build). Secret scan CLEAN.
+- **Next:** Phase 7 (`chore/phase-7-qa-submission` by Orchestrator) — fresh-clone verification, full `git log -p` secret scan, README polish, mainnet live `spl-memo` test, 3-minute demo video, and Superteam submission.
