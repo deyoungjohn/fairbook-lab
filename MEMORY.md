@@ -95,3 +95,15 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Opened and merged PR #3 into `deyoungjohn/fairbook` `main` (`dadcc45`), fast-forwarded local `fairbook/`, and merged Phase 3 lab docs bundle (`90ba188`).
   - Authored `prompts/agent-1-phase-4.md` for Cloud Agent 1 (`DEC-008`).
 - **Next:** Dispatch Cloud Agent 1 on `feat/phase-4-workstation-ui` off `dadcc45`.
+
+### 2026-12-03 — Phase 4: Treasury Workstation UI & Audit Pack Export (Agent 1)
+- **PR / Commit:** `fairbook@027aae6` (branch `feat/phase-4-workstation-ui`, branched off `dadcc45`)
+- **Summary:**
+  - Implemented `src/lib/export.ts` with `ACCOUNTING_DISCLAIMER`, RFC-4180 `generateGaapCsv`, `generateAuditProofJson`, XSS-safe `generatePrintableAuditHtml` (`@media print` PDF), `downloadFile`, and `openPrintableAuditReport`.
+  - Extracted pure `calculateLpCostBasis` into `src/lib/lp-cost-basis.ts` (re-exported from `src/lib/lp-reconciler.ts`) so client components compute FIFO/Weighted Avg cost basis without pulling server-only `better-sqlite3`.
+  - Created `src/lib/demo-treasury.ts` (`DEMO_HOLDINGS`, `DEMO_LP_FIXTURES`, `buildDemoTreasuryReport`) for deterministic offline fallback when server API keys are not configured.
+  - Built `src/components/LarvWaterfallChart.tsx` (responsive SVG + Tailwind waterfall bridge), `src/components/HoldingsAsc820Table.tsx` (Active vs. Quarantined Spam/Dust tabs + live Level 3 lock toggle), `src/components/LpCostBasisTable.tsx` (emerald `CG Liquidity Events` vs. slate `Helius RPC + CG History` pills, FIFO/Weighted Avg toggle, and `/api/lp-basis` form), and `src/components/TreasuryWorkstation.tsx` (`<50ms` client-side recomputation on lock toggle, timestamp picker, and *"Test Weekend Close"* button).
+  - Created `/treasury/[address]` (`src/app/treasury/[address]/page.tsx`) and updated `src/app/layout.tsx` navigation links.
+  - Added 4 tests in `tests/export.test.ts` covering CSV RFC-4180 escaping, JSON Proof structure, HTML XSS escaping, and `TSLAx`/`SPYx` weekend close Level 1 -> Level 2 downgrade.
+- **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (35/35 passed across all 4 test files), `npm run lint` (0 warnings/errors), `npm run build` (clean production build). Secret scan CLEAN.
+- **Next:** Phase 5 (`feat/phase-5-merkle-memo-verify`) can wire `src/lib/merkle.ts`, `src/lib/memo.ts`, `AttestMemoButton` (replacing the disabled Phase 5 placeholder in `TreasuryWorkstation.tsx`), `GET /api/verify/[txSig]`, and `/verify/[txSig]`.

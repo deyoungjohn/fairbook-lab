@@ -53,3 +53,10 @@ Log every bug, wrong assumption, API quirk, build error, or unexpected constrain
 - **Symptom / Wrong Assumption:** Vitest tests calling `new Database(':memory:')` failed with `Could not locate the bindings file` for `better_sqlite3.node`.
 - **Root Cause:** Initial `npm install` did not compile or link the `better_sqlite3.node` native addon for Node v18.20.4 (`node-v108-linux-x64`).
 - **Fix / Guardrail:** Ran `npm rebuild better-sqlite3` (requires `python3`, `make`, `g++`), which built the native addon cleanly. Orchestrator / fresh-clone QA should note `npm rebuild better-sqlite3` if prebuilds are absent for the host Node ABI.
+
+### FL-006 — Client Components Must Not Import `calculateLpCostBasis` from Server-Bound `lp-reconciler.ts`
+- **Date / Agent:** 2026-12-03 / Agent 1
+- **Category:** Tooling
+- **Symptom / Wrong Assumption:** `src/lib/lp-reconciler.ts` imports `coingecko.ts` and `helius.ts` (which depend on `better-sqlite3` in `db.ts`), so importing `calculateLpCostBasis` directly into `'use client'` components like `LpCostBasisTable.tsx` would pull server-only `better-sqlite3` into the Next.js client bundle.
+- **Root Cause:** Pure cost-basis math (`calculateLpCostBasis`) was co-located with server-only API fetchers (`reconcileLpPosition`).
+- **Fix / Guardrail:** Extracted `calculateLpCostBasis` into pure, browser-safe `src/lib/lp-cost-basis.ts` and re-exported it from `src/lib/lp-reconciler.ts` for backwards compatibility. Phase 5–6 client components should similarly import only pure modules (`valuation.ts`, `market-hours.ts`, `lp-cost-basis.ts`, `export.ts`, `merkle.ts`).
