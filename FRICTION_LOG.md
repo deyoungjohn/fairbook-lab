@@ -39,3 +39,17 @@ Log every bug, wrong assumption, API quirk, build error, or unexpected constrain
 - **Symptom / Wrong Assumption:** Running `git add .` in `fairbook-lab/` could accidentally add `fairbook/` as an embedded gitlink/submodule or commit worktree/bundle artifacts.
 - **Root Cause:** `fairbook/`, `.worktrees/`, and `.bundles/` live inside `fairbook-lab/` locally.
 - **Fix / Guardrail:** Added `fairbook/`, `.worktrees/`, and `.bundles/` to `fairbook-lab/.gitignore`.
+
+### FL-004 — Vitest CJS `require()` of ESM `uuid` Inside `@solana/web3.js` / `rpc-websockets` on Node 18
+- **Date / Agent:** 2026-12-03 / Agent 1
+- **Category:** Tooling
+- **Symptom / Wrong Assumption:** Running `npm test` (Vitest 3 on Node v18.20.4) threw `Error: require() of ES Module .../rpc-websockets/node_modules/uuid/dist-node/index.js from .../rpc-websockets/dist/index.cjs not supported`.
+- **Root Cause:** `@solana/web3.js` CJS entry requires `rpc-websockets/dist/index.cjs`, which in turn calls `require()` on a nested ESM-only `uuid` v11+ package that Node 18 cannot `require()` synchronously.
+- **Fix / Guardrail:** Aliased `@solana/web3.js` to `node_modules/@solana/web3.js/lib/index.esm.js` in `vitest.config.ts` (`resolve.alias`). Next.js 15's bundler already handles this cleanly, and aliasing in Vitest keeps all unit tests fast and compatible on Node 18+.
+
+### FL-005 — `better-sqlite3` Native Bindings Missing After Initial `npm install` on Node 18
+- **Date / Agent:** 2026-12-03 / Agent 1
+- **Category:** Env
+- **Symptom / Wrong Assumption:** Vitest tests calling `new Database(':memory:')` failed with `Could not locate the bindings file` for `better_sqlite3.node`.
+- **Root Cause:** Initial `npm install` did not compile or link the `better_sqlite3.node` native addon for Node v18.20.4 (`node-v108-linux-x64`).
+- **Fix / Guardrail:** Ran `npm rebuild better-sqlite3` (requires `python3`, `make`, `g++`), which built the native addon cleanly. Orchestrator / fresh-clone QA should note `npm rebuild better-sqlite3` if prebuilds are absent for the host Node ABI.
