@@ -154,3 +154,12 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Opened and merged PR #6 into `deyoungjohn/fairbook` `main` (`0cd543d`), fast-forwarded local `fairbook/`, and merged Phase 6 lab docs bundle (`dcf830a`).
   - Authored `prompts/agent-1-phase-7.md` for Cloud Agent 1 (`DEC-011`) to polish `README.md` (CoinGecko endpoint map, DEX coverage note, verification guide, P2 roadmap), add a secret-scan npm script, and run final QA smoke tests.
 - **Next:** Dispatch Cloud Agent 1 on `chore/phase-7-qa-submission` off `0cd543d`.
+
+### 2026-12-03 — Phase 7: QA, Judge-Ready README, Secret Guard & Submission Polish (Agent 1)
+- **PR / Commit:** `fairbook@696908e` (branch `chore/phase-7-qa-submission`, branched off `0cd543d`)
+- **Summary:**
+  - Replaced minimal `README.md` with a judge-ready guide covering overview, fresh-clone quickstart (Zero-Key Demo Mode + Live Mode), CoinGecko Analyst API endpoint map & SQLite TTL discipline table, Solana DEX coverage note (`FL-001` strict `meteora-damm-v2`/`pumpswap` + `>= 2026-05-01T00:00:00Z` gate), 6-step ASC 820 & LARV methodology + off-hours tokenized equity rule, mainnet Solana Memo & 1-byte tamper verification guide, security / zero-fund-custody / accounting disclaimer, and P2 roadmap.
+  - Added zero-dependency secret-scan script `scripts/secret-scan.mjs` and `"check:secrets": "node scripts/secret-scan.mjs"` in `package.json`, scanning all tracked git files for `.env*`, real `CG-...` keys, hardcoded Helius URL keys, PEM/64-byte keypair arrays, and `NEXT_PUBLIC_COINGECKO`/`NEXT_PUBLIC_HELIUS` leaks.
+  - Added `tests/e2e-smoke.test.ts` (5 end-to-end offline smoke tests covering `/api/leaderboard`, weekday vs. Saturday weekend close + lock toggle + waterfall conservation, salted Merkle proof -> `<260`-byte read-only `spl-memo` tx -> clean verify & `+$0.01` tamper rejection, `/api/verify/demo`, and `ACCOUNTING_DISCLAIMER` in CSV/HTML exports).
+- **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (53/53 passed across all 7 test files), `npm run lint` (0 warnings/errors), `npm run check:secrets` (`OK: zero secrets detected across 54 tracked files.`), `npm run build` (clean Next.js 15 production build).
+- **Next:** Orchestrator PR #7 merge, final deployment / live mainnet `spl-memo` test, 3-minute demo video recording, and Superteam Earn submission.
