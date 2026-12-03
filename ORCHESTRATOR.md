@@ -1,31 +1,55 @@
-# Fairbook — Orchestrator Decision Log (`ORCHESTRATOR.md`)
+# Fairbook — Orchestrator Operating Rules & Decision Log (`ORCHESTRATOR.md`)
 
-This document records architectural, process, and scope decisions made by the Orchestrator throughout the Fairbook P1 hackathon build (Dec 2 – Dec 15, 2026).
+> **Orchestrator-Only File:** Build agents MUST NOT edit this file.
+
+---
+
+## Mandatory Orchestrator Standing Rules (Per `Order.md`)
+
+1. **Always Write the Next Prompt Automatically:** Immediately upon merging a phase PR, author the next phase prompt in `prompts/` (`prompts/agent-<X>-phase-<N>.md`) and push to `fairbook-lab` `main` without waiting to be asked.
+2. **Always Provide a Copy-Paste Nudge:** Right after writing any agent prompt, output a short, copy-pasteable nudge block in chat so the user can dispatch the agent in one paste.
+3. **Move (Never Copy) Handoff Bundles:** When cloud agents cannot push to GitHub, the user downloads the handoff zip to Windows Downloads (`/mnt/c/Users/<USER>/Downloads`) and nudges the Orchestrator. Always **`mv`** (never `cp`) the zip into `fairbook-lab/.bundles/phase-<N>/` so the Downloads folder never gets cluttered.
+4. **Dedicated Git Worktree Per Agent/Phase:** Never apply an agent's bundle directly onto your main working tree. Fetch the bundle into a feature branch and check it out in a dedicated worktree (`fairbook-lab/.worktrees/<agent>-phase-<N>`), review and verify everything there, then push, open a real GitHub PR, and merge to `main`.
+
+---
+
+## Current Build State
+
+- **Active Phase:** Phase 1 — Foundation, SQLite Cache & Data Proxies
+- **Assigned Agent:** Cloud Agent 1 (`prompts/agent-1-phase-1.md`)
+- **`fairbook` `main` HEAD:** `af20277` (`chore: initialize fairbook repo on main`)
+- **Merged PRs:** None yet (Phase 1 dispatched)
 
 ---
 
 ## Decision Log
 
-### D-001: Dual-Repository Structure (`fairbook-lab` vs `fairbook`)
+### DEC-001 — Dual-Repository Structure (`fairbook-lab` vs `fairbook`)
 - **Date:** 2026-12-03
-- **Decision:** Keep internal coordination docs (`AGENTS.md`, `BUILD_PLAN.md`, `ORCHESTRATOR.md`, `MEMORY.md`, `FRICTION_LOG.md`, `prompts/`, `handoffs/`, `fairbook_engineering_blueprint.md`) in `deyoungjohn/fairbook-lab`, and keep all production application code strictly in `deyoungjohn/fairbook`. Locally, `fairbook/` is nested inside `fairbook-lab/` and gitignored by `fairbook-lab/.gitignore`.
-- **Rationale:** Keeps the public hackathon submission repo (`fairbook`) clean and auditor-friendly while allowing agents to share prompts, memory, and handoffs freely in `fairbook-lab`.
+- **Status:** ACTIVE
+- **Decision:** Keep internal coordination docs (`AGENTS.md`, `ORCHESTRATOR.md`, `BUILD_PLAN.md`, `MEMORY.md`, `FRICTION_LOG.md`, `Order.md`, `prompts/`, `handoffs/`, `fairbook_engineering_blueprint.md`) in `deyoungjohn/fairbook-lab`, and keep all production application code strictly in `deyoungjohn/fairbook`. Locally, `fairbook/`, `.worktrees/`, and `.bundles/` are gitignored in `fairbook-lab/.gitignore`.
+- **Rationale:** Keeps the public hackathon submission repo (`fairbook`) clean and auditor-friendly while allowing structured multi-agent coordination in `fairbook-lab`.
 
-### D-002: Branch Protection & Merge Model
+### DEC-002 — Branch Protection & Merge Model
 - **Date:** 2026-12-03
-- **Decision:** Both repos use `main` as their default branch (`master` deleted). On `fairbook`, ONLY the Orchestrator pushes/merges to `main`; all worker agents push to feature branches and open PRs. On `fairbook-lab`, agents may push directly to `main` (with `git pull --rebase`).
-- **Rationale:** Prevents conflicting code pushes and ensures every phase passes Orchestrator review and secret/scope checks before landing on `fairbook/main`.
+- **Status:** ACTIVE
+- **Decision:** Both repos use `main` as their default branch (`master` deleted). On `fairbook`, ONLY the Orchestrator pushes/merges to `main`; all worker agents work on feature branches and submit via PR (or bundle handoff reviewed in a dedicated worktree and PR-merged by the Orchestrator).
+- **Rationale:** Prevents conflicting code pushes and ensures every phase passes Orchestrator review, secret scanning, and scope checks before landing on `fairbook/main`.
 
-### D-003: Stack & Testing Harness Lock-In
+### DEC-003 — Stack & Testing Harness Lock-In
 - **Date:** 2026-12-03
-- **Decision:**
-  - Next.js 15 (App Router, TypeScript, Tailwind CSS)
-  - `better-sqlite3` for local/server SQLite caching (`cg_cache` + `leaderboard_snapshots`)
-  - Vitest (`vitest`) for fast TypeScript unit testing (`tests/valuation.test.ts`, `tests/lp-reconciler.test.ts`, `tests/merkle.test.ts`, plus Phase 1 proxy/cache tests)
-  - `@solana/web3.js`, `@solana/spl-memo`, `@solana/wallet-adapter-react`
-- **Rationale:** Matches the blueprint's zero-Rust single-repo architecture and provides fast deterministic test execution in both local and cloud agent environments without requiring live API keys for unit tests.
+- **Status:** ACTIVE
+- **Decision:** Next.js 15 (App Router, TypeScript, Tailwind CSS), `better-sqlite3` for SQLite caching (`cg_cache` + `leaderboard_snapshots`), Vitest (`vitest`) for unit tests, and `@solana/web3.js` + `@solana/spl-memo` + `@solana/wallet-adapter-react`.
+- **Rationale:** Matches the blueprint's zero-Rust single-repo architecture and provides fast deterministic test execution in both local and cloud environments without requiring live API keys for unit tests.
 
-### D-004: Phase 1 Delegation to Cloud Agent 1
+### DEC-004 — Phase 1 Delegation to Cloud Agent 1
 - **Date:** 2026-12-03
-- **Decision:** Assign Phase 1 (Next.js 15 scaffold, SQLite cache, CoinGecko Analyst server-only proxy, Helius DAS scanner, watchlist/tokenized-equities data files, and `GET /api/treasury/[address]` base enrichment route) to Cloud Agent 1 via `prompts/agent-1.md`.
-- **Rationale:** Establishes the complete typed foundation and caching layer early on Day 2 (Dec 3), unblocking parallel or sequential work on Phase 2 (Valuation/Market Hours) and Phase 3 (LP Reconciler).
+- **Status:** ACTIVE
+- **Decision:** Assign Phase 1 (Next.js 15 scaffold, SQLite cache, CoinGecko Analyst server-only proxy, Helius DAS scanner, static registries, and `GET /api/treasury/[address]` base enrichment route) to Cloud Agent 1 via `prompts/agent-1-phase-1.md`.
+- **Rationale:** Establishes the typed foundation and caching layer early, unblocking subsequent phases cleanly.
+
+### DEC-005 — Adopt `Order.md` Multi-Agent Orchestration Playbook
+- **Date:** 2026-12-03
+- **Status:** ACTIVE
+- **Decision:** Adopt [`Order.md`](./Order.md) as the binding orchestration workflow for Fairbook: 4 Orchestrator Standing Rules, Cloud Agent Bundle Handoff Protocol (`.bundles/phase-<N>/`), dedicated git worktree review (`.worktrees/<agent>-phase-<N>`), standardized `DEC-XXX` / `FL-XXX` / `MEMORY.md` templates, and prompt naming `prompts/agent-<X>-phase-<N>.md`.
+- **Rationale:** Battle-tested multi-agent workflow (0 merge conflicts, 0 leaked secrets) that supports cloud agents seamlessly even when they cannot push directly to GitHub.

@@ -1,5 +1,7 @@
-# Ignore the nested public code repository
+# Ignore the nested public code repository, worktrees, and handoff bundles
 fairbook/
+.worktrees/
+.bundles/
 
 # Environment & secrets
 .env

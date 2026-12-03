@@ -8,24 +8,24 @@ You are **Agent 1**, a cloud engineering agent working on **Fairbook** (a Solana
 
 Clone or pull both repositories:
 - **Lab Repo (Docs/Memory/Handoffs):** `https://github.com/deyoungjohn/fairbook-lab` (branch: `main`)
-- **Code Repo (Public App):** `https://github.com/deyoungjohn/fairbook` (branch: `main`)
+- **Code Repo (Public App):** `https://github.com/deyoungjohn/fairbook` (branch: `main`, base SHA: `af20277`)
 
 Before writing any code, read these files in `fairbook-lab`:
 1. `AGENTS.md` — **Hard rules (MUST follow without exception)**
-2. `fairbook_engineering_blueprint.md` — Full P1 technical specification
+2. `ORCHESTRATOR.md` — Architectural & stack decisions (`DEC-XXX`)
 3. `BUILD_PLAN.md` — Phased roadmap
-4. `ORCHESTRATOR.md` — Architectural & stack decisions
-5. `MEMORY.md` — Current state and log
-6. `FRICTION_LOG.md` — Known pitfalls and API guardrails
+4. `MEMORY.md` — Current state and log
+5. `FRICTION_LOG.md` — Known pitfalls and API guardrails (`FL-XXX`)
+6. `fairbook_engineering_blueprint.md` — Full P1 technical specification
 
 ---
 
 ## 2. Hard Rules Reminder
 
-- **Rule 1 (CRITICAL):** NEVER push directly to `main` on `deyoungjohn/fairbook`. Create branch `feat/phase-1-foundation` off `main`, push that branch, and open a Pull Request to `main` for the Orchestrator to review and merge.
-- **Lab Repo Push:** You MAY push directly to `main` on `deyoungjohn/fairbook-lab` (after `git pull --rebase origin main`) to update `MEMORY.md`, `FRICTION_LOG.md`, and add your handoff file at `handoffs/agent-1-handoff.md`.
-- **Zero Secrets:** NEVER commit `COINGECKO_API_KEY`, `HELIUS_API_KEY`, or `.env.local`. All CoinGecko and Helius API calls MUST run strictly server-side (`src/lib/*`, `src/app/api/*`).
-- **Scope Lock:** Do NOT implement Phase 2+ features (no full ASC 820 valuation engine, no LP reconciler, no Merkle/Memo, no full UI dashboard yet). Keep Phase 1 rock-solid, cleanly typed, and well-tested.
+- **Rule 1 (CRITICAL):** NEVER push directly to `main` on `deyoungjohn/fairbook`. Work on branch `feat/phase-1-foundation` branched off `main` (`af20277`).
+- **Governance Files Are Orchestrator-Only:** NEVER edit `AGENTS.md`, `ORCHESTRATOR.md`, or `Order.md`.
+- **Zero Secrets:** NEVER commit `COINGECKO_API_KEY`, `HELIUS_API_KEY`, or `.env.local`. All CoinGecko and Helius API calls MUST run strictly server-side (`src/lib/*`, `src/app/api/*`). Add any new env vars to `.env.example` with placeholder values.
+- **Strict Scope Lock:** Implement ONLY Phase 1 deliverables below (no Phase 2+ valuation engine, no LP reconciler, no Merkle/Memo, no full UI dashboard yet). Log out-of-scope discoveries in `FRICTION_LOG.md`.
 
 ---
 
@@ -119,17 +119,29 @@ Write thorough Vitest unit tests (running completely offline with `:memory:` SQL
 
 ---
 
-## 4. Verification & Completion Checklist
+## 4. Verification Checklist (Run Before Handoff)
 
-Before finishing:
 1. In `fairbook` (on branch `feat/phase-1-foundation`):
    - `npx tsc --noEmit` passes with 0 errors
    - `npm test` passes with 0 failures
+   - `npm run lint` passes (if ESLint is configured)
    - `npm run build` passes with 0 errors
-   - Secret scan confirms zero API keys or `.env.local` tracked
-2. Push `feat/phase-1-foundation` to `origin` and open a PR targeting `main` on `deyoungjohn/fairbook`.
-3. In `fairbook-lab` (on `main`, after `git pull --rebase origin main`):
-   - Append your Phase 1 summary & PR link to `MEMORY.md`
-   - Log any bugs/quirks encountered in `FRICTION_LOG.md`
-   - Create `handoffs/agent-1-handoff.md` with PR URL, commands run, test results, and notes for Phase 2 (Agent 2)
-   - Commit and push to `fairbook-lab` `main`.
+   - Secret scan (`git diff main | grep -iE "CG-|api_key|secret|private_key"`) confirms zero leaked secrets or `.env.local` tracked
+2. In `fairbook-lab` (on `main`):
+   - Append your Phase 1 entry to `MEMORY.md` (following `Order.md` template)
+   - Log any bugs/quirks/wrong assumptions in `FRICTION_LOG.md` (`FL-XXX` format)
+   - Write `handoffs/agent-1-phase-1.md` with exact verification commands/outputs, files changed, exported contracts, and notes for Phase 2.
+
+---
+
+## 5. Cloud Agent Bundle Handoff Protocol
+
+1. **In `deyoungjohn/fairbook`:**
+   - Commit cleanly on `feat/phase-1-foundation` (branched off latest `main` `af20277`).
+   - Export bundle: `git bundle create fairbook-phase-1.bundle main..HEAD`
+2. **In `deyoungjohn/fairbook-lab`:**
+   - Commit updates locally on `main` (`MEMORY.md`, `FRICTION_LOG.md`, `handoffs/agent-1-phase-1.md`).
+   - Export bundle: `git bundle create fairbook-lab-agent-1-phase-1.bundle origin/main..HEAD`
+3. Package `fairbook-phase-1.bundle`, `fairbook-lab-agent-1-phase-1.bundle`, and `agent-1-phase-1-handoff.md` (a copy of `handoffs/agent-1-phase-1.md`) into `fairbook-phase-1-handoff.zip`.
+
+*(Note: If you have direct GitHub push access, you may alternatively push `feat/phase-1-foundation` and open a PR targeting `main` on `deyoungjohn/fairbook`, and push doc updates to `deyoungjohn/fairbook-lab` `main` after `git pull --rebase origin main`. Never push directly to `fairbook` `main`.)*
