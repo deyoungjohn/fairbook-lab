@@ -5,8 +5,8 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
 ---
 
 ## Current Project State
-- **Active Phase:** Phase 5 (Salted Merkle Tree, Mainnet Solana Memo & Verifier) — Ready for Cloud Agent 1
-- **Code Repo:** `https://github.com/deyoungjohn/fairbook` (default branch: `main`, HEAD: `ba6834d`)
+- **Active Phase:** Phase 6 (Public Solana DAO Spot-vs.-LARV Leaderboard & Corporate Benchmark) — Ready for Cloud Agent 1
+- **Code Repo:** `https://github.com/deyoungjohn/fairbook` (default branch: `main`, HEAD: `fd9f5fe`)
 - **Lab Repo:** `https://github.com/deyoungjohn/fairbook-lab` (default branch: `main`)
 - **Build Window:** Dec 2 – Dec 15, 2026
 - **Orchestration Playbook:** [`Order.md`](./Order.md)
@@ -127,3 +127,11 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Added 9 tests in `tests/merkle.test.ts` covering canonical serialization, deterministic vs. random nonces, 1-byte tamper rejection, empty/odd/even trees, `<260`-byte memo certs, `spl-memo` instruction & log parsing, and `/api/verify/demo`.
 - **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (44/44 passed across all 5 test files), `npm run lint` (0 warnings/errors), `npm run build` (clean production build). Secret scan CLEAN.
 - **Next:** Phase 6 (`feat/phase-6-leaderboard`) can implement `GET /api/leaderboard`, pre-cached `leaderboard_snapshots` + CoinGecko Public Treasuries benchmark, `LeaderboardTable`, and the `/` landing page.
+
+### 2026-12-03 — Phase 5 Merge Confirmed & Phase 6 Dispatched (Orchestrator)
+- **PR / Commit:** `https://github.com/deyoungjohn/fairbook/pull/5` merged to `main` (`fd9f5fe`)
+- **Summary:**
+  - Verified Phase 5 bundle in dedicated worktree `.worktrees/agent-1-phase-5` (with hardlinked `node_modules`): `npx tsc --noEmit` (0 errors), `npm test` (44/44 passed), `npm run lint` (0 warnings/errors), `npm run build` (Next.js 15.5.29 production build passed), secret scan & zero-fund-custody audit CLEAN.
+  - Opened and merged PR #5 into `deyoungjohn/fairbook` `main` (`fd9f5fe`), fast-forwarded local `fairbook/`, and merged Phase 5 lab docs bundle (`345918c`).
+  - Authored `prompts/agent-1-phase-6.md` for Cloud Agent 1 (`DEC-010`).
+- **Next:** Dispatch Cloud Agent 1 on `feat/phase-6-leaderboard` off `fd9f5fe`.

@@ -15,14 +15,15 @@
 
 ## Current Build State
 
-- **Active Phase:** Phase 5 — Salted Merkle Tree, Mainnet Solana Memo & Verifier
-- **Assigned Agent:** Cloud Agent 1 (`prompts/agent-1-phase-5.md` — sole active cloud agent until further notice)
-- **`fairbook` `main` HEAD:** `ba6834d` (`Merge pull request #4 from deyoungjohn/feat/phase-4-workstation-ui`)
+- **Active Phase:** Phase 6 — Public Solana DAO Spot-vs.-LARV Leaderboard & Corporate Benchmark
+- **Assigned Agent:** Cloud Agent 1 (`prompts/agent-1-phase-6.md` — sole active cloud agent until further notice)
+- **`fairbook` `main` HEAD:** `fd9f5fe` (`Merge pull request #5 from deyoungjohn/feat/phase-5-merkle-memo-verify`)
 - **Merged PRs:**
   - PR #1 (`https://github.com/deyoungjohn/fairbook/pull/1`) — Phase 1 Foundation (`c09d0e5`, 10/10 tests)
   - PR #2 (`https://github.com/deyoungjohn/fairbook/pull/2`) — Phase 2 Valuation Engine & Market Hours (`b13286e`, 23/23 tests)
   - PR #3 (`https://github.com/deyoungjohn/fairbook/pull/3`) — Phase 3 DEX-Gated LP Cost-Basis Reconciler (`dadcc45`, 31/31 tests)
   - PR #4 (`https://github.com/deyoungjohn/fairbook/pull/4`) — Phase 4 Treasury Workstation UI & Audit Pack Export (`ba6834d`, 35/35 tests)
+  - PR #5 (`https://github.com/deyoungjohn/fairbook/pull/5`) — Phase 5 Salted Merkle Tree, Mainnet Memo & Verifier (`fd9f5fe`, 44/44 tests)
 
 ---
 
@@ -81,3 +82,9 @@
 - **Status:** ACTIVE
 - **Decision:** Assign Phase 5 (`src/lib/merkle.ts`, `src/lib/memo.ts`, `WalletProvider.tsx`, `AttestMemoButton.tsx`, `GET /api/verify/[txSig]`, `/verify/[txSig]`, and `tests/merkle.test.ts`) to Cloud Agent 1 via `prompts/agent-1-phase-5.md`, branched off `ba6834d`. Build `WalletProvider.tsx` using direct Phantom / Solflare / Backpack browser providers + `@solana/web3.js` (and Memo Program `MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr` directly or via `@solana/spl-memo`) rather than pulling React 18 `@solana/wallet-adapter-react-ui` packages that conflict with React 19.
 - **Rationale:** Guarantees zero React 19 peer-dependency errors, zero extra bundle bloat, preserves hardlinked `node_modules` speed, and supports real Phantom/Solflare/Backpack mainnet `spl-memo` signing plus offline demo verification.
+
+### DEC-010 — Phase 6 Public Leaderboard & Corporate Benchmark Delegation to Agent 1
+- **Date:** 2026-12-03
+- **Status:** ACTIVE
+- **Decision:** Assign Phase 6 (`src/lib/leaderboard.ts`, `GET /api/leaderboard`, `scripts/refresh-leaderboard.ts`, `src/components/LeaderboardTable.tsx`, `/` landing page, and `tests/leaderboard.test.ts`) to Cloud Agent 1 via `prompts/agent-1-phase-6.md`, branched off `fd9f5fe`. Render `/` server-side from SQLite `leaderboard_snapshots` with a deterministic 12-DAO seeded fallback so initial load is <500ms even without live API keys.
+- **Rationale:** Directly serves the Analytics, Data & Media judging criteria (original, accurate, shareable insight on first paint) while staying within CoinGecko Analyst credit discipline.
