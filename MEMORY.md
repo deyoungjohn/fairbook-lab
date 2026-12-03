@@ -5,8 +5,8 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
 ---
 
 ## Current Project State
-- **Active Phase:** Phase 3 (DEX-Gated LP Cost-Basis Reconciler) — Ready for Cloud Agent 1
-- **Code Repo:** `https://github.com/deyoungjohn/fairbook` (default branch: `main`, HEAD: `b13286e`)
+- **Active Phase:** Phase 4 (Treasury Workstation UI & Audit Pack Export) — Ready for Cloud Agent 1
+- **Code Repo:** `https://github.com/deyoungjohn/fairbook` (default branch: `main`, HEAD: `dadcc45`)
 - **Lab Repo:** `https://github.com/deyoungjohn/fairbook-lab` (default branch: `main`)
 - **Build Window:** Dec 2 – Dec 15, 2026
 - **Orchestration Playbook:** [`Order.md`](./Order.md)
@@ -87,3 +87,11 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Added 8 unit/integration tests in `tests/lp-reconciler.test.ts` verifying strict DEX/date gate enforcement, zero `/liquidity_events` calls on Raydium/Orca/Meteora-DLMM-v1/pre-May-2026, permanent `ttl_seconds = 0` historical price caching, FIFO vs Weighted Average math, and `GET /api/lp-basis`.
 - **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (31/31 passed across all 3 test files), `npm run lint` (0 warnings/errors), `npm run build` (clean production build). Secret scan CLEAN.
 - **Next:** Phase 4 (`feat/phase-4-workstation-ui`) can consume `GET /api/treasury/[address]`, `GET /api/lp-basis`, `valueTreasuryHoldings`, `isUsEquityMarketClosed`, and `LpCostBasisSummary` to build `/treasury/[address]`, `LarvWaterfallChart`, `HoldingsAsc820Table`, `LpCostBasisTable`, and `src/lib/export.ts`.
+
+### 2026-12-03 — Phase 3 Merge Confirmed & Phase 4 Dispatched (Orchestrator)
+- **PR / Commit:** `https://github.com/deyoungjohn/fairbook/pull/3` merged to `main` (`dadcc45`)
+- **Summary:**
+  - Verified Phase 3 bundle in dedicated worktree `.worktrees/agent-1-phase-3` (with hardlinked `node_modules`): `npx tsc --noEmit` (0 errors), `npm test` (31/31 passed), `npm run lint` (0 warnings/errors), `npm run build` (Next.js 15.5.29 production build passed), secret scan CLEAN.
+  - Opened and merged PR #3 into `deyoungjohn/fairbook` `main` (`dadcc45`), fast-forwarded local `fairbook/`, and merged Phase 3 lab docs bundle (`90ba188`).
+  - Authored `prompts/agent-1-phase-4.md` for Cloud Agent 1 (`DEC-008`).
+- **Next:** Dispatch Cloud Agent 1 on `feat/phase-4-workstation-ui` off `dadcc45`.

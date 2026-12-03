@@ -15,12 +15,13 @@
 
 ## Current Build State
 
-- **Active Phase:** Phase 3 — DEX-Gated LP Cost-Basis Reconciler
-- **Assigned Agent:** Cloud Agent 1 (`prompts/agent-1-phase-3.md` — sole active cloud agent until further notice)
-- **`fairbook` `main` HEAD:** `b13286e` (`Merge pull request #2 from deyoungjohn/feat/phase-2-valuation-engine`)
+- **Active Phase:** Phase 4 — Treasury Workstation UI & Audit Pack Export
+- **Assigned Agent:** Cloud Agent 1 (`prompts/agent-1-phase-4.md` — sole active cloud agent until further notice)
+- **`fairbook` `main` HEAD:** `dadcc45` (`Merge pull request #3 from deyoungjohn/feat/phase-3-lp-reconciler`)
 - **Merged PRs:**
   - PR #1 (`https://github.com/deyoungjohn/fairbook/pull/1`) — Phase 1 Foundation (`c09d0e5`, 10/10 tests)
   - PR #2 (`https://github.com/deyoungjohn/fairbook/pull/2`) — Phase 2 Valuation Engine & Market Hours (`b13286e`, 23/23 tests)
+  - PR #3 (`https://github.com/deyoungjohn/fairbook/pull/3`) — Phase 3 DEX-Gated LP Cost-Basis Reconciler (`dadcc45`, 31/31 tests)
 
 ---
 
@@ -67,3 +68,9 @@
 - **Status:** ACTIVE
 - **Decision:** Cloud Agent 1 is the sole active cloud build agent until the user indicates another agent is available. Assign Phase 3 (`src/lib/lp-reconciler.ts`, full `parseHeliusLpTransactions` in `src/lib/helius.ts`, `GET /api/lp-basis`, and `tests/lp-reconciler.test.ts`) to Cloud Agent 1 via `prompts/agent-1-phase-3.md`, branched off `b13286e`.
 - **Rationale:** Keeps prompt/handoff/bundle naming consistent with the active agent roster (`agent-1-phase-3`) and maintains sequential momentum on `fairbook` `main`.
+
+### DEC-008 — Phase 4 Workstation UI & Export Delegation to Agent 1
+- **Date:** 2026-12-03
+- **Status:** ACTIVE
+- **Decision:** Assign Phase 4 (`src/lib/export.ts`, `LarvWaterfallChart`, `HoldingsAsc820Table`, `LpCostBasisTable`, `/treasury/[address]` workstation, and `tests/export.test.ts`) to Cloud Agent 1 via `prompts/agent-1-phase-4.md`, branched off `dadcc45`. Use pure responsive SVG/Tailwind for the waterfall chart (zero heavy charting dependency bloat) and include a Demo Treasury Snapshot fallback when server API keys are not set.
+- **Rationale:** Keeps bundle size small, avoids Node 18/React 19 peer dependency conflicts, delivers <50ms client-side recomputation using `src/lib/valuation.ts`, and makes the workstation immediately demoable offline or with live keys.
