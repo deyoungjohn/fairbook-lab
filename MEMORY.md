@@ -76,3 +76,14 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Opened and merged PR #2 into `deyoungjohn/fairbook` `main` (`b13286e`), fast-forwarded local `fairbook/`, and merged Phase 2 lab docs bundle (`1756869`).
   - Noted Agent 1 is the sole active cloud agent for now (`DEC-007`); authored `prompts/agent-1-phase-3.md`.
 - **Next:** Dispatch Cloud Agent 1 on `feat/phase-3-lp-reconciler` off `b13286e`.
+
+### 2026-12-03 — Phase 3: DEX-Gated LP Cost-Basis Reconciler (Agent 1)
+- **PR / Commit:** `fairbook@24fd5cf` (branch `feat/phase-3-lp-reconciler`, branched off `b13286e`)
+- **Summary:**
+  - Completed `parseHeliusLpTransactions` in `src/lib/helius.ts` against Helius Enhanced Transactions (`GET /v0/addresses/{wallet}/transactions`), filtering by `poolAddress`, classifying `ADD_LIQUIDITY`/`REMOVE_LIQUIDITY`/`WITHDRAW_LIQUIDITY` and `tokenTransfers` fallbacks, resolving core Solana mints + `data/tokenized-equities.json` to CoinGecko IDs, and sorting chronologically.
+  - Implemented `src/lib/lp-reconciler.ts` with `CG_LIQUIDITY_EVENTS_DEXES` (`meteora-damm-v2`, `pumpswap`), `CG_LIQUIDITY_EVENTS_MIN_TS` (`2026-05-01T00:00:00Z` = `1777593600`), `supportsCoinGeckoLiquidityEvents`, `reconcileLpPosition`, `calculateLpCostBasis` (FIFO & Weighted Average via constant-product $\sqrt{A \times B}$ LP unit proxy), and `reconcileAndCalculateLpBasis`.
+  - Extended `src/lib/types.ts` with `CostBasisMethod` and `LpCostBasisSummary`, and added optional `maker_address` / `tx_from_address` fields to `CoinGeckoLiquidityEventRaw` in `src/lib/coingecko.ts`.
+  - Implemented `GET /api/lp-basis` (`src/app/api/lp-basis/route.ts`) with `wallet`, `pool`, `dex`, `firstDepositTs` (defaults to `0` for safe fallback), `method`, and `currentValueUsd` validation.
+  - Added 8 unit/integration tests in `tests/lp-reconciler.test.ts` verifying strict DEX/date gate enforcement, zero `/liquidity_events` calls on Raydium/Orca/Meteora-DLMM-v1/pre-May-2026, permanent `ttl_seconds = 0` historical price caching, FIFO vs Weighted Average math, and `GET /api/lp-basis`.
+- **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (31/31 passed across all 3 test files), `npm run lint` (0 warnings/errors), `npm run build` (clean production build). Secret scan CLEAN.
+- **Next:** Phase 4 (`feat/phase-4-workstation-ui`) can consume `GET /api/treasury/[address]`, `GET /api/lp-basis`, `valueTreasuryHoldings`, `isUsEquityMarketClosed`, and `LpCostBasisSummary` to build `/treasury/[address]`, `LarvWaterfallChart`, `HoldingsAsc820Table`, `LpCostBasisTable`, and `src/lib/export.ts`.
