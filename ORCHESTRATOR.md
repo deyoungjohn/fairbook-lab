@@ -15,11 +15,12 @@
 
 ## Current Build State
 
-- **Active Phase:** Phase 2 — ASC 820 Valuation Engine & Market Hours
-- **Assigned Agent:** Cloud Agent 2 (`prompts/agent-2-phase-2.md`)
-- **`fairbook` `main` HEAD:** `c09d0e5` (`Merge pull request #1 from deyoungjohn/feat/phase-1-foundation`)
+- **Active Phase:** Phase 3 — DEX-Gated LP Cost-Basis Reconciler
+- **Assigned Agent:** Cloud Agent 1 (`prompts/agent-1-phase-3.md` — sole active cloud agent until further notice)
+- **`fairbook` `main` HEAD:** `b13286e` (`Merge pull request #2 from deyoungjohn/feat/phase-2-valuation-engine`)
 - **Merged PRs:**
   - PR #1 (`https://github.com/deyoungjohn/fairbook/pull/1`) — Phase 1 Foundation (`c09d0e5`, 10/10 tests)
+  - PR #2 (`https://github.com/deyoungjohn/fairbook/pull/2`) — Phase 2 Valuation Engine & Market Hours (`b13286e`, 23/23 tests)
 
 ---
 
@@ -60,3 +61,9 @@
 - **Status:** ACTIVE
 - **Decision:** Assign Phase 2 (`src/lib/market-hours.ts`, `src/lib/valuation.ts`, `?at=`/`?locked=` wiring in `GET /api/treasury/[address]`, and `tests/valuation.test.ts`) to Cloud Agent 2 via `prompts/agent-2-phase-2.md`, branched off `c09d0e5`.
 - **Rationale:** Builds directly on Phase 1's `EnrichedHolding` contract and `ValuationPolicy`/`ValuedHolding` types while producing deterministic waterfall and `policyHash` outputs needed by Phases 4, 5, and 6.
+
+### DEC-007 — Single Active Cloud Agent (Agent 1) & Phase 3 Delegation
+- **Date:** 2026-12-03
+- **Status:** ACTIVE
+- **Decision:** Cloud Agent 1 is the sole active cloud build agent until the user indicates another agent is available. Assign Phase 3 (`src/lib/lp-reconciler.ts`, full `parseHeliusLpTransactions` in `src/lib/helius.ts`, `GET /api/lp-basis`, and `tests/lp-reconciler.test.ts`) to Cloud Agent 1 via `prompts/agent-1-phase-3.md`, branched off `b13286e`.
+- **Rationale:** Keeps prompt/handoff/bundle naming consistent with the active agent roster (`agent-1-phase-3`) and maintains sequential momentum on `fairbook` `main`.

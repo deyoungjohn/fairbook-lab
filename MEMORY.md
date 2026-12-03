@@ -5,8 +5,8 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
 ---
 
 ## Current Project State
-- **Active Phase:** Phase 2 (ASC 820 Valuation Engine & Market Hours) — Ready for Cloud Agent 2
-- **Code Repo:** `https://github.com/deyoungjohn/fairbook` (default branch: `main`, HEAD: `c09d0e5`)
+- **Active Phase:** Phase 3 (DEX-Gated LP Cost-Basis Reconciler) — Ready for Cloud Agent 1
+- **Code Repo:** `https://github.com/deyoungjohn/fairbook` (default branch: `main`, HEAD: `b13286e`)
 - **Lab Repo:** `https://github.com/deyoungjohn/fairbook-lab` (default branch: `main`)
 - **Build Window:** Dec 2 – Dec 15, 2026
 - **Orchestration Playbook:** [`Order.md`](./Order.md)
@@ -68,3 +68,11 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Added 13 unit/integration tests in `tests/valuation.test.ts` covering market hours, all 6 ASC 820 priority steps, `policyHash` determinism, waterfall conservation, and route handler `?at=`/`?locked=` behavior.
 - **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (23/23 passed across `tests/valuation.test.ts` and `tests/cache-and-proxy.test.ts`), `npm run lint` (0 warnings/errors), `npm run build` (clean production build). Secret scan CLEAN.
 - **Next:** Phase 3 (`feat/phase-3-lp-reconciler`) should implement `src/lib/lp-reconciler.ts` (strict `meteora-damm-v2`/`pumpswap` + `>= 2026-05-01T00:00:00Z` gate), complete `parseHeliusLpTransactions` in `src/lib/helius.ts`, add `GET /api/lp-basis`, and write `tests/lp-reconciler.test.ts`.
+
+### 2026-12-03 — Phase 2 Merge Confirmed & Phase 3 Dispatched (Orchestrator)
+- **PR / Commit:** `https://github.com/deyoungjohn/fairbook/pull/2` merged to `main` (`b13286e`)
+- **Summary:**
+  - Verified Phase 2 bundle in dedicated worktree `.worktrees/agent-1-phase-2` (with hardlinked `node_modules`): `npx tsc --noEmit` (0 errors), `npm test` (23/23 passed), `npm run lint` (0 warnings/errors), `npm run build` (Next.js 15.5.29 production build passed), secret scan CLEAN.
+  - Opened and merged PR #2 into `deyoungjohn/fairbook` `main` (`b13286e`), fast-forwarded local `fairbook/`, and merged Phase 2 lab docs bundle (`1756869`).
+  - Noted Agent 1 is the sole active cloud agent for now (`DEC-007`); authored `prompts/agent-1-phase-3.md`.
+- **Next:** Dispatch Cloud Agent 1 on `feat/phase-3-lp-reconciler` off `b13286e`.
