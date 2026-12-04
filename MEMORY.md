@@ -184,3 +184,9 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
 - Restructured routes into external (`/`, `/user-guide`, `/docs`) and in-app (`/app`, `/app/workstation`, `/app/verifier`) while keeping `/treasury/[address]` and `/verify/[txSig]` working.
 - Wired rectangle bottom-up View Transitions `ThemeToggle` (`src/components/motion/ThemeToggle.tsx`) and official `fairbook-black.svg` / `fairbook-white.svg` brand marks.
 - Verified: `tsc --noEmit`, 53/53 Vitest tests, `next lint`, `check:secrets`, `next build`, and HTTP 200 SSR across all 6 routes.
+
+## Bundle Push Guardrail (`FL-007` — Never Repeat)
+- **Root Cause:** `git push -u origin "$BRANCH" --force-with-lease` fails with `(stale info)` whenever `origin/$BRANCH` already exists on GitHub and `apply-fairbook-bundles.sh` only ran `git fetch origin main` instead of fetching the target branch.
+- **Permanent Fix (2 layers):**
+  1. `scripts/apply-fairbook-bundles.sh` now runs `git fetch origin --prune` and `git fetch origin "$BRANCH" 2>/dev/null || true` before `--force-with-lease`.
+  2. When shipping a follow-up bundle after a previous branch was already applied/pushed, ALWAYS cut a new unique branch name (e.g. `fix/ui-overhaul-v2`) instead of reusing a previously pushed branch ref.

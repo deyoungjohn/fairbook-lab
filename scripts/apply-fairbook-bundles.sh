@@ -190,7 +190,8 @@ if [ -n "$FAIRBOOK_BUNDLE" ]; then
     echo "[fairbook] Bootstrapped origin/main and recorded in state."
     wait_and_watch_main_run
   else
-    git fetch origin main
+    git fetch origin --prune
+    git fetch origin "$BRANCH" 2>/dev/null || true
     git checkout main
     git reset --hard origin/main
 
