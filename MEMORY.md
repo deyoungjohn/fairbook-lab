@@ -171,3 +171,10 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Added `.github/workflows/ci.yml` to `fairbook` (Node 20 CI: `npm ci`, `tsc --noEmit`, `npm test`, `npm run lint`, `npm run check:secrets`, `npm run build`) so `apply-fairbook-bundles.sh` automatically gates and merges PRs on green CI.
   - Added `scripts/fetch-fairbook-bundles.sh` and `scripts/apply-fairbook-bundles.sh` to `fairbook-lab/scripts/`.
 - **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (53/53 passed), `npm run lint` (0 warnings/errors), `npm run check:secrets` (0 secrets across 55 tracked files), `npm run build` (clean production build).
+
+### 2026-12-04 — Live CoinGecko Analyst + Helius Smoke Test CLI (Agent 1)
+- **PR / Commit:** `fairbook` branch `feat/live-coingecko-smoke-test` (off `c2e56e6`), `fairbook-lab` branch `chore/live-smoke-memory` (off `8dd6e19`)
+- **Summary:**
+  - Added zero-dependency `scripts/live-smoke-test.mjs` (`npm run smoke:live`) to exercise all 6 live CoinGecko Analyst endpoints plus optional Helius DAS `getAssetsByOwner` against local `.env.local` (never printing secrets).
+  - Updated `scripts/refresh-leaderboard.ts` to auto-load `.env.local` for standalone CLI runs.
+- **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (53/53 passed), `npm run lint` (0 warnings/errors), `npm run check:secrets` (0 secrets across 56 tracked files), `npm run build` (clean).
