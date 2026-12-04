@@ -178,3 +178,9 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Added zero-dependency `scripts/live-smoke-test.mjs` (`npm run smoke:live`) to exercise all 6 live CoinGecko Analyst endpoints plus optional Helius DAS `getAssetsByOwner` against local `.env.local` (never printing secrets).
   - Updated `scripts/refresh-leaderboard.ts` to auto-load `.env.local` for standalone CLI runs.
 - **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (53/53 passed), `npm run lint` (0 warnings/errors), `npm run check:secrets` (0 secrets across 56 tracked files), `npm run build` (clean).
+
+## UI Overhaul & Design System (`feat/ui-overhaul-design-system`)
+- Extracted `DESIGN.md` from `UI/ref/landing-page.webp` (Light-first `#f9f9f9` / `#ffffff` / `#f5f8ff` with `#057bfc` → `#2467fd` azure-cobalt accents, `Inter` + `Instrument Serif` italic display accents, and dark counterpart `#0b0f17` / `#111827`).
+- Restructured routes into external (`/`, `/user-guide`, `/docs`) and in-app (`/app`, `/app/workstation`, `/app/verifier`) while keeping `/treasury/[address]` and `/verify/[txSig]` working.
+- Wired rectangle bottom-up View Transitions `ThemeToggle` (`src/components/motion/ThemeToggle.tsx`) and official `fairbook-black.svg` / `fairbook-white.svg` brand marks.
+- Verified: `tsc --noEmit`, 53/53 Vitest tests, `next lint`, `check:secrets`, `next build`, and HTTP 200 SSR across all 6 routes.
