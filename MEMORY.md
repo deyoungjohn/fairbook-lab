@@ -163,3 +163,11 @@ This file is the permanent, append-only-by-phase memory log for all agents worki
   - Added `tests/e2e-smoke.test.ts` (5 end-to-end offline smoke tests covering `/api/leaderboard`, weekday vs. Saturday weekend close + lock toggle + waterfall conservation, salted Merkle proof -> `<260`-byte read-only `spl-memo` tx -> clean verify & `+$0.01` tamper rejection, `/api/verify/demo`, and `ACCOUNTING_DISCLAIMER` in CSV/HTML exports).
 - **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (53/53 passed across all 7 test files), `npm run lint` (0 warnings/errors), `npm run check:secrets` (`OK: zero secrets detected across 54 tracked files.`), `npm run build` (clean Next.js 15 production build).
 - **Next:** Orchestrator PR #7 merge, final deployment / live mainnet `spl-memo` test, 3-minute demo video recording, and Superteam Earn submission.
+
+### 2026-12-04 — Cloud-Mode Adoption & GitHub Actions CI Added (Agent 1)
+- **PR / Commit:** `fairbook@f6b666a` (branch `chore/phase-7-qa-submission`), `fairbook-lab` branch `chore/phase-7-cloud-mode`
+- **Summary:**
+  - Adopted `Cloud-Mode` workflow with human operator as Orchestrator (`~/Projects/fairbook-lab`, `~/Projects/fairbook-lab/fairbook`, `/mnt/c/users/dell/downloads`).
+  - Added `.github/workflows/ci.yml` to `fairbook` (Node 20 CI: `npm ci`, `tsc --noEmit`, `npm test`, `npm run lint`, `npm run check:secrets`, `npm run build`) so `apply-fairbook-bundles.sh` automatically gates and merges PRs on green CI.
+  - Added `scripts/fetch-fairbook-bundles.sh` and `scripts/apply-fairbook-bundles.sh` to `fairbook-lab/scripts/`.
+- **Verification:** `npx tsc --noEmit` (0 errors), `npm test` (53/53 passed), `npm run lint` (0 warnings/errors), `npm run check:secrets` (0 secrets across 55 tracked files), `npm run build` (clean production build).
